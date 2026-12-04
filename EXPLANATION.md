@@ -10,3 +10,10 @@ The line numbers given below refer to the original script.
 
 ## What the script does
 The script reads a dataset with 4 numerical features from the csv file `data/demo_data.csv` by default. It standardises the features so that each has mean 0 and variance 1. It then applies PCA, using scikit-learn, to the standardised data and keeps the first two principal components, which explain the most of the variance. This reduces the data from 4D to 2D. It then runs K-means clustering with K = 3 clusters to this 2D data, using our `cluster_maker` package. Finally, the script produces a scatter plot of PC1 against PC2 in which each point is coloured by its cluster, and the three cluster centroids are marked with red crosses. When you run the demo, the plot shows three clearly separated clusters, with each centroid lying at the centre of its group.
+
+
+# Explanation for Task 4:
+
+The Experiment uses `define_dataframe_structure` and `simulate_data` to generate 2D data with 3 clusters centered at (0,0), (10,0) and (5,8), and each dataset containing 300 points. I varied the dispersion from 0.25 to 4.0 in 16 steps, with 5 random seeds (called the repeats) per value. Each dataset was clustered with package's `kmeans` with `k=3`, and the area of each cluster was measured with `scipy.spatial.ConvexHull`. The mean area over the 3 clusters was averaged across repeats and plotted against the dispersion.
+
+We find that cluster area increases steadily with dispersion, but there is some quadratic growth for small dispersion, but for larger dispersions, larger than 1, the growth is linear.
